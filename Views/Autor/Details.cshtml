@@ -1,0 +1,43 @@
+@model BibliotecaWeb.Models.Autor
+
+<div class="container mt-5">
+    <div class="card shadow border-0 overflow-hidden" style="border-radius: 25px;">
+        <div class="row g-0">
+            <div class="col-md-4 bg-dark d-flex align-items-center justify-content-center p-5">
+                <img src="/images/@Model.Foto" class="img-fluid rounded-circle border border-4 border-light shadow-lg" style="width: 250px; height: 250px; object-fit: cover;">
+            </div>
+            
+            <div class="col-md-8 p-5">
+                <h1 class="display-4 fw-bold">@Model.Nome</h1>
+                <p class="text-primary fs-5"><i class="bi bi-geo-alt-fill"></i> @ViewBag.LocalNascimento</p>
+                <p class="text-muted"><strong>Nascimento:</strong> @Convert.ToDateTime(Model.DataNascimento).ToString("dd/MM/yyyy")</p>
+                
+                <hr>
+                
+                <h3 class="fw-bold"><i class="bi bi-journal-text"></i> Biografia</h3>
+                <p class="fs-5 text-secondary" style="text-align: justify;">@Model.Biografia</p>
+                
+                <div class="mt-4">
+    <h3 class="fw-bold"><i class="bi bi-journal-text text-primary"></i> Sobre o Autor</h3>
+    
+    <p class="fs-5 text-dark mt-3" style="text-align: justify; line-height: 1.6;">
+        @ViewBag.InfoExtra
+    </p>
+
+    <p class="text-secondary italic" style="text-align: justify;">
+        @Model.Biografia
+    </p>
+</div>
+
+<div class="mt-4 p-3 bg-warning bg-opacity-10 border-start border-warning border-4 rounded">
+    <h5 class="fw-bold text-dark">✨ Curiosidade Histórica</h5>
+    <p class="mb-0">@ViewBag.Curiosidade</p>
+</div>
+                <div class="mt-5">
+                    <a asp-action="Index" class="btn btn-secondary rounded-pill px-4">Voltar para Lista</a>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-dark rounded-pill px-4">Página Inicial</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+@model BibliotecaWeb.Models.Livro
+
+<div class="container mt-5">
+    <div class="row bg-white shadow rounded overflow-hidden" style="min-height: 500px;">
+        
+        <div class="col-md-5 d-flex align-items-center justify-content-center bg-light p-4">
+            <div class="position-relative">
+                <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-2 shadow" style="z-index: 10;">⭐ Clássico</span>
+                
+                <img src="/images/@Model.Capa" 
+                  class="img-fluid rounded shadow-lg w-100" 
+                  style="max-width: 350px; height: 500px; object-fit: cover; transition: transform 0.3s;" 
+                  onmouseover="this.style.transform='scale(1.02)'" 
+                  onmouseout="this.style.transform='scale(1)'" />
+            </div>
+        </div>
+
+        <div class="col-md-7 p-5">
+            <h1 class="display-5 fw-bold text-primary">@Model.Titulo</h1>
+            <p class="text-muted fs-5"><em>@Model.Descricao</em></p>
+            
+            <hr>
+
+            <div class="row mt-4">
+                <div class="col-sm-6">
+                    <p class="mb-1"><strong>📅 Lançamento:</strong> @Model.Ano</p>
+                    <p><strong>🏷️ Gênero:</strong> <span class="badge bg-info text-dark">@ViewBag.Genero</span></p>
+                </div>
+                <div class="col-sm-6">
+                    <p class="mb-1"><strong>🏢 Editora:</strong> @ViewBag.Editora</p>
+                    <p><strong>✍️ Autor:</strong> 
+                        <a asp-controller="Autor" asp-action="Details" asp-route-id="@Model.AutorId" class="fw-bold text-decoration-none">
+                            @Model.Autor?.Nome
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-4 p-3 bg-light border-start border-primary border-4 rounded-end">
+                <h5>📖 Resumo da Obra</h5>
+                <p class="text-secondary" style="text-align: justify;">@ViewBag.ResumoDetalhado</p>
+            </div>
+
+            <div class="mt-5">
+                <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">
+                    Voltar ao Acervo
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

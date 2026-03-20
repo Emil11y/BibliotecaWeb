@@ -1,0 +1,26 @@
+@model IEnumerable<BibliotecaWeb.Models.Autor>
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-secondary">Escritores Renomados</h1>
+        <p class="lead">Conheça as mentes por trás das grandes obras do nosso acervo.</p>
+    </div>
+    
+    <div class="row justify-content-center">
+        @foreach (var autor in Model)
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow-sm border-0 text-center p-3" style="transition: 0.3s; border-radius: 20px;">
+                    <div class="mx-auto mt-3 shadow" style="width: 150px; height: 150px; overflow: hidden; border-radius: 50%; border: 4px solid #f8f9fa;">
+                        <img src="/images/@autor.Foto" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">@autor.Nome</h5>
+                        <p class="text-muted small">@Convert.ToDateTime(autor.DataNascimento).ToString("dd/MM/yyyy")</p>
+                        <a asp-action="Details" asp-route-id="@autor.Id" class="btn btn-outline-primary btn-sm rounded-pill px-4">Ver Biografia</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
